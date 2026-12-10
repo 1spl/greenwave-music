@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Greenwave">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>Greenwave</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brandmark">〰</span><span>greenwave</span></div>
+  <button id="addBtn" class="round" aria-label="Add music">＋</button>
+  <input id="filePicker" type="file" accept="audio/*" multiple hidden>
+</header>
+<main>
+  <section class="welcome">
+    <p class="eyebrow">YOUR MUSIC, YOUR WAY</p>
+    <h1>Find your<br><em>frequency.</em></h1>
+    <p class="sub">Your library and your favorite music destinations, all in one place.</p>
+    <button id="importBtn" class="primary">＋ Add music from Files</button>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Your library</h2><span id="trackCount" class="muted">0 tracks</span></div>
+    <input id="search" class="search" type="search" placeholder="Search your imported music">
+    <div id="empty" class="empty">
+      <div class="empty-icon">♫</div>
+      <strong>Your library starts here</strong>
+      <p>Import audio files from the Files app. Your music stays on this device.</p>
+    </div>
+    <ul id="tracks" class="tracks"></ul>
+  </section>
+
+  <section class="section destinations">
+    <div class="section-head"><h2>Explore streaming</h2><span class="muted">Official services</span></div>
+    <p class="hint">Open a service to stream music through its own app or website. Playback and subscriptions are handled by each service.</p>
+    <a class="service" href="https://open.spotify.com/" target="_blank" rel="noopener"><span class="service-icon spotify">●</span><span><b>Spotify</b><small>Music, playlists and podcasts</small></span><span class="arrow">↗</span></a>
+    <a class="service" href="https://music.apple.com/" target="_blank" rel="noopener"><span class="service-icon apple">♫</span><span><b>Apple Music</b><small>Listen with Apple Music</small></span><span class="arrow">↗</span></a>
+    <a class="service" href="https://music.youtube.com/" target="_blank" rel="noopener"><span class="service-icon youtube">▶</span><span><b>YouTube Music</b><small>Official music streaming</small></span><span class="arrow">↗</span></a>
+    <a class="service" href="https://soundcloud.com/" target="_blank" rel="noopener"><span class="service-icon soundcloud">☁</span><span><b>SoundCloud</b><small>Discover artists and mixes</small></span><span class="arrow">↗</span></a>
+  </section>
+</main>
+<footer class="player" id="player">
+  <div class="now"><div class="cover">♫</div><div class="nowtext"><b id="nowTitle">Nothing playing</b><small id="nowArtist">Choose a track from your library</small></div></div>
+  <div class="controls"><button id="prev" aria-label="Previous">|◀</button><button id="play" class="play" aria-label="Play">▶</button><button id="next" aria-label="Next">▶|</button></div>
+  <div class="progress"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" value="0"><span id="duration">0:00</span></div>
+</footer>
+<audio id="audio"></audio>
+<script src="app.js"></script>
+</body>
+</html>
